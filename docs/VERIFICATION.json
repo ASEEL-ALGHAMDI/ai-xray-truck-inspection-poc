@@ -1,0 +1,14 @@
+{
+  "generated_at": "2026-06-10T15:28:13.128024Z",
+  "source_zip": "truck_inspection_system_FINAL_verified.zip",
+  "cleaned": [
+    "__pycache__ removed",
+    "runtime database removed",
+    "reference/current/reports reset with .gitkeep",
+    "README rewritten for GitHub",
+    ".gitignore added",
+    ".env.example added",
+    "GitHub upload guide added",
+    "repo profile text added"
+  ]
+}

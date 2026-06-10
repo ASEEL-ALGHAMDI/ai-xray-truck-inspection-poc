@@ -1,0 +1,298 @@
+/* =====================================================================
+   AI X-ray Truck Inspection System — Dark Government Theme (Gradio)
+   ===================================================================== */
+
+/* ---- Global background ---- */
+.gradio-container, body {
+    background: linear-gradient(135deg, #050a18 0%, #0a1428 50%, #0d1a30 100%) !important;
+    color: #e2e8f0 !important;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+    max-width: 100% !important;
+}
+footer {display: none !important;}
+
+/* ---- Tabs ---- */
+.tab-nav {
+    background: rgba(15, 23, 42, 0.6) !important;
+    border-radius: 10px !important;
+    padding: 4px !important;
+    border: 1px solid rgba(59, 130, 246, 0.1) !important;
+}
+.tab-nav button {
+    background: transparent !important;
+    color: #94a3b8 !important;
+    border-radius: 8px !important;
+    padding: 10px 18px !important;
+    font-weight: 600 !important;
+    font-size: 13px !important;
+    border: none !important;
+}
+.tab-nav button.selected {
+    background: rgba(59, 130, 246, 0.18) !important;
+    color: #60a5fa !important;
+}
+
+/* ---- Top Brand Bar ---- */
+.brand-bar {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 16px 24px;
+    background: linear-gradient(90deg, rgba(15, 23, 42, 0.95), rgba(15, 23, 42, 0.7));
+    border-radius: 12px;
+    border: 1px solid rgba(59, 130, 246, 0.15);
+    margin-bottom: 16px;
+}
+.brand-title { font-size: 22px; font-weight: 700; color: #f1f5f9; margin: 0; letter-spacing: 0.3px; }
+.brand-sub   { font-size: 12px; color: #64748b; margin: 4px 0 0 0; }
+.brand-right { display: flex; align-items: center; gap: 16px; }
+.brand-operator-name { font-size: 14px; color: #f1f5f9; font-weight: 600; }
+.avatar {
+    width: 38px; height: 38px; border-radius: 50%; background: rgba(59, 130, 246, 0.25);
+    display: flex; align-items: center; justify-content: center; font-size: 18px;
+}
+
+/* ---- Cards ---- */
+.card {
+    background: linear-gradient(180deg, rgba(15, 23, 42, 0.85), rgba(10, 16, 33, 0.85));
+    border: 1px solid rgba(59, 130, 246, 0.15);
+    border-radius: 12px;
+    padding: 20px 22px;
+    margin-bottom: 12px;
+}
+.card-tight { padding: 14px 18px; }
+
+/* ---- Truck identification ---- */
+.truck-row {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 1fr 1fr;
+    gap: 20px;
+    align-items: center;
+}
+.truck-id-card {
+    display: flex; align-items: center; gap: 14px;
+    background: linear-gradient(135deg, rgba(30, 58, 138, 0.4), rgba(15, 23, 42, 0.8));
+    border: 1px solid rgba(59, 130, 246, 0.3);
+    border-radius: 10px;
+    padding: 14px 18px;
+}
+.truck-icon {
+    width: 54px; height: 54px; border-radius: 10px;
+    background: rgba(59, 130, 246, 0.15);
+    display: flex; align-items: center; justify-content: center; font-size: 30px;
+}
+.truck-id-label { font-size: 10px; color: #64748b; text-transform: uppercase; letter-spacing: 1px; }
+.truck-id-value { font-size: 26px; font-weight: 700; color: #60a5fa; letter-spacing: 1px; line-height: 1.1; }
+.truck-meta-value { color: #f1f5f9; font-weight: 600; font-size: 14px; }
+
+/* ---- KPI Tiles ---- */
+.kpi-row {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 12px; margin-bottom: 14px;
+}
+.kpi {
+    display: flex; align-items: center; gap: 14px;
+    background: linear-gradient(135deg, rgba(15, 23, 42, 0.7), rgba(10, 16, 33, 0.7));
+    border: 1px solid rgba(59, 130, 246, 0.15);
+    border-radius: 10px; padding: 14px 16px; min-height: 76px;
+}
+.kpi-icon {
+    width: 44px; height: 44px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center; font-size: 20px;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+.kpi-icon.blue   { background: rgba(59,  130, 246, 0.18); color: #60a5fa; }
+.kpi-icon.green  { background: rgba(16,  185, 129, 0.18); color: #34d399; }
+.kpi-icon.red    { background: rgba(239,  68,  68, 0.18); color: #f87171; }
+.kpi-icon.orange { background: rgba(245, 158,  11, 0.18); color: #fbbf24; }
+.kpi-icon.purple { background: rgba(167, 139, 250, 0.18); color: #c4b5fd; }
+.kpi-value { font-size: 22px; font-weight: 700; color: #f1f5f9; line-height: 1; }
+.kpi-label { font-size: 11px; color: #94a3b8; margin-top: 4px; }
+.kpi-sub   { font-size: 10px; color: #64748b; margin-top: 2px; }
+
+/* ---- Pills ---- */
+.pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 5px 12px; border-radius: 999px;
+    font-size: 11px; font-weight: 700;
+}
+.pill.pass    { background: rgba(16, 185, 129, 0.18); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.4); }
+.pill.warning { background: rgba(245, 158, 11, 0.18); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.4); }
+.pill.fail    { background: rgba(239,  68,  68, 0.18); color: #f87171; border: 1px solid rgba(239,  68, 68, 0.4); }
+.pill.info    { background: rgba(59, 130, 246, 0.18); color: #60a5fa; border: 1px solid rgba(59, 130, 246, 0.4); }
+
+/* Tags inside checklist */
+.tag-present   { background: rgba(16, 185, 129, 0.18); color: #34d399; padding: 3px 9px; border-radius: 5px; font-size: 11px; font-weight: 600; }
+.tag-missing   { background: rgba(239,  68, 68, 0.18); color: #f87171; padding: 3px 9px; border-radius: 5px; font-size: 11px; font-weight: 600; }
+.tag-qty       { background: rgba(245, 158, 11, 0.18); color: #fbbf24; padding: 3px 9px; border-radius: 5px; font-size: 11px; font-weight: 600; }
+.tag-new       { background: rgba(59, 130, 246, 0.18); color: #60a5fa; padding: 3px 9px; border-radius: 5px; font-size: 11px; font-weight: 600; }
+
+/* ---- Section header ---- */
+.section-head {
+    font-size: 11px; letter-spacing: 1.5px; font-weight: 700;
+    color: #94a3b8; text-transform: uppercase;
+    margin-bottom: 14px;
+    display: flex; align-items: center; gap: 10px;
+}
+.section-head-icon {
+    width: 28px; height: 28px; border-radius: 8px;
+    background: rgba(59, 130, 246, 0.18);
+    display: inline-flex; align-items: center; justify-content: center; font-size: 14px;
+}
+
+/* ---- Change-summary strip ---- */
+.change-row {
+    display: grid; grid-template-columns: auto 1fr 1fr 1fr; gap: 30px; align-items: center;
+}
+.change-cell { display: flex; align-items: center; gap: 14px; }
+.change-title { color: #f1f5f9; font-weight: 600; font-size: 13px; }
+.change-sub   { color: #94a3b8; font-size: 11px; margin-top: 2px; }
+
+/* ---- Checklist table ---- */
+.checklist-wrap {
+    overflow: hidden; border-radius: 8px;
+    border: 1px solid rgba(59, 130, 246, 0.15);
+    margin-top: 8px;
+}
+.checklist { width: 100%; border-collapse: collapse; background: rgba(15, 23, 42, 0.5); }
+.checklist thead tr { background: rgba(30, 41, 59, 0.9); }
+.checklist th {
+    padding: 10px 12px; text-align: left;
+    color: #94a3b8; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px;
+    border-bottom: 1px solid rgba(59, 130, 246, 0.2);
+}
+.checklist td { padding: 10px 12px; color: #e2e8f0; font-size: 13px; }
+
+/* Recent inspections / Truck roster / Audit table */
+.recent-tbl { width: 100%; border-collapse: collapse; }
+.recent-tbl thead tr { border-bottom: 1px solid rgba(148, 163, 184, 0.15); }
+.recent-tbl th { text-align: left; padding: 10px 8px; color: #94a3b8;
+    font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; }
+.recent-tbl tbody tr { border-bottom: 1px solid rgba(148, 163, 184, 0.06); }
+.recent-tbl td { padding: 12px 8px; color: #e2e8f0; font-size: 13px; }
+
+.audit-action {
+    background: rgba(59, 130, 246, 0.15); color: #60a5fa;
+    padding: 3px 8px; border-radius: 4px; font-size: 11px;
+    font-family: monospace; font-weight: 600;
+}
+
+/* ---- Alerts list ---- */
+.alert-item {
+    display: flex; align-items: flex-start; gap: 12px;
+    padding: 12px 14px; margin-bottom: 8px;
+    background: rgba(15, 23, 42, 0.6);
+    border-left: 3px solid #64748b;
+    border-radius: 8px;
+}
+.alert-item.high   { border-left-color: #ef4444; background: rgba(239, 68, 68, 0.06); }
+.alert-item.medium { border-left-color: #f59e0b; background: rgba(245, 158, 11, 0.06); }
+.alert-item.low    { border-left-color: #3b82f6; background: rgba(59, 130, 246, 0.06); }
+.alert-item.info   { border-left-color: #06b6d4; background: rgba(6, 182, 212, 0.06); }
+.alert-icon { font-size: 18px; padding-top: 1px; }
+.alert-body { flex: 1; }
+.alert-title { color: #f1f5f9; font-size: 13px; font-weight: 600; }
+.alert-msg   { color: #94a3b8; font-size: 11px; margin-top: 3px; line-height: 1.4; }
+.alert-time  { color: #64748b; font-size: 10px; margin-top: 4px; }
+
+/* ---- Decision banner ---- */
+.decision-banner {
+    padding: 24px; border-radius: 12px; text-align: center;
+    margin: 16px 0;
+}
+.decision-banner.pass    { background: linear-gradient(135deg, rgba(16,185,129,0.25), rgba(16,185,129,0.05)); border: 2px solid rgba(16,185,129,0.4); }
+.decision-banner.warning { background: linear-gradient(135deg, rgba(245,158,11,0.25), rgba(245,158,11,0.05)); border: 2px solid rgba(245,158,11,0.4); }
+.decision-banner.fail    { background: linear-gradient(135deg, rgba(239,68,68,0.25),  rgba(239,68,68,0.05));  border: 2px solid rgba(239,68,68,0.4); }
+.decision-text { font-size: 32px; font-weight: 800; letter-spacing: 3px; }
+.decision-text.pass    { color: #34d399; }
+.decision-text.warning { color: #fbbf24; }
+.decision-text.fail    { color: #f87171; }
+.decision-sub { font-size: 12px; color: #94a3b8; margin-top: 6px; }
+
+/* ---- Manifest preview ---- */
+.manifest-preview { margin-top: 12px; }
+.manifest-tbl { width: 100%; border-collapse: collapse; background: rgba(15, 23, 42, 0.5); border-radius: 8px; overflow: hidden; }
+.manifest-tbl th { padding: 10px; text-align: left; background: rgba(30, 41, 59, 0.9);
+    color: #94a3b8; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; }
+.manifest-tbl td { padding: 10px; color: #e2e8f0; font-size: 13px;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.06); }
+.manifest-summary { margin-top: 12px; padding: 12px;
+    background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.3);
+    border-radius: 8px; color: #34d399; font-size: 13px; }
+
+/* ---- Checkpoints grid ---- */
+.cp-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 14px; margin-top: 12px;
+}
+.cp-card {
+    background: linear-gradient(180deg, rgba(15, 23, 42, 0.85), rgba(10, 16, 33, 0.85));
+    border: 1px solid rgba(59, 130, 246, 0.15);
+    border-radius: 12px; padding: 18px;
+}
+.cp-header { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.cp-dot { font-size: 12px; }
+.cp-id { color: #60a5fa; font-weight: 700; font-size: 13px; letter-spacing: 1px; }
+.cp-name { color: #f1f5f9; font-size: 15px; font-weight: 600; }
+.cp-location { color: #94a3b8; font-size: 12px; margin-bottom: 12px; }
+.cp-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.cp-stat { background: rgba(15, 23, 42, 0.5); border-radius: 6px; padding: 8px; text-align: center; }
+.cp-stat-v { color: #f1f5f9; font-weight: 700; font-size: 16px; }
+.cp-stat-l { color: #64748b; font-size: 10px; text-transform: uppercase; margin-top: 2px; }
+
+/* ---- Buttons ---- */
+button.primary, button[variant="primary"], .gr-button-primary, .primary {
+    background: linear-gradient(135deg, #3b82f6, #2563eb) !important;
+    color: white !important;
+    border: none !important;
+    border-radius: 8px !important;
+    font-weight: 600 !important;
+    padding: 10px 18px !important;
+    box-shadow: 0 2px 8px rgba(59, 130, 246, 0.25) !important;
+}
+button.primary:hover {
+    background: linear-gradient(135deg, #2563eb, #1d4ed8) !important;
+    transform: translateY(-1px);
+}
+
+/* ---- Inputs ---- */
+.gradio-container input[type="text"],
+.gradio-container input[type="number"],
+.gradio-container textarea,
+.gradio-container select {
+    background: rgba(15, 23, 42, 0.8) !important;
+    color: #f1f5f9 !important;
+    border: 1px solid rgba(59, 130, 246, 0.2) !important;
+    border-radius: 8px !important;
+}
+.gradio-container label, .gradio-container .label {
+    color: #cbd5e1 !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.5px !important;
+}
+
+/* Make Gradio Image components dark */
+.image-container, .gr-image, [data-testid="image"] {
+    background: #000 !important;
+    border-radius: 10px !important;
+    border: 1px solid rgba(59, 130, 246, 0.2) !important;
+}
+
+/* Scan panel headers */
+.scan-header {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    padding: 12px 16px 8px; background: rgba(15, 23, 42, 0.6); border-radius: 8px 8px 0 0;
+}
+.scan-title { color: #f1f5f9; font-weight: 600; font-size: 13px; }
+.scan-title-ref { color: #60a5fa; }
+.scan-title-cur { color: #fbbf24; }
+.scan-sub   { color: #64748b; font-size: 11px; margin-top: 2px; }
+.scan-time  { color: #94a3b8; font-size: 11px; }
+
+/* Legend strip */
+.legend {
+    display: flex; gap: 18px; padding: 8px 14px; background: rgba(15, 23, 42, 0.5);
+    border-radius: 8px; margin-top: 6px; font-size: 11px; color: #94a3b8;
+}
+.legend-dot { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: middle; }
