@@ -43,25 +43,10 @@ Decision: PASS / WARNING / FAIL
 Alerts + Audit-ready PDF Report
 ```
 
----
-
-## 3. Key Screens
-
-### Scan Monitor
-
-![Scan Monitor](docs/screenshots/scan_monitor_result.png)
-
-### Register New Truck
-
-![Register New Truck](docs/screenshots/register_new_truck.png)
-
-### Proposal Preview
-
-![Proposal Page 1](docs/screenshots/proposal_page_1.png)
 
 ---
 
-## 4. AI Approach
+## 3. AI Approach
 
 The PoC combines several layers:
 
